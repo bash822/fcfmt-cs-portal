@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — CS Portal</title>
+  <link rel="stylesheet" href="Admin.css" />
+  <script src="https://kit.fontawesome.com/316e4f1d06.js" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <div class="admin-app">
+
+    <!--  Sidebar   -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">⚙</div>
+        <div class="brand-text">
+          <h1>Admin Panel</h1>
+          <p>CS Portal Management</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-label">Content</div>
+        <button class="nav-link active" data-section="upload">
+          <span class="nav-icon">⬆</span> Upload Resource
+        </button>
+        <button class="nav-link" data-section="manage">
+          <span class="nav-icon"></span> Manage Resources
+        </button>
+
+        <div class="nav-label" style="margin-top:8px;">System</div>
+        <button class="nav-link" data-section="stats" onclick="navigateSection('stats')">
+          <span class="nav-icon"></span> Overview
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-badge">
+          <div class="admin-avatar">A</div>
+          <div>
+            <div class="admin-name">Administrator</div>
+            <div class="admin-role">Full Access</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+           Logout
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ── Main ── -->
+    <main class="main">
+
+      <!-- Topbar -->
+      <div class="admin-topbar">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button class="menu-toggle" onclick="openSidebar()">☰</button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Upload Resource</div>
+            <div class="topbar-sub">Manage all student learning resources</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-pill">
+            <div class="status-dot"></div>
+            System Online
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      <div class="page-content">
+
+        <!-- ── OVERVIEW STATS ── -->
+        <section id="stats" class="content-section" style="display:none;">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon blue"></div>
+              <div class="stat-info">
+                <div class="stat-value" id="statMaterials">—</div>
+                <div class="stat-label">Course Materials</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"></div>
+              <div class="stat-info">
+                <div class="stat-value" id="statQuestions">—</div>
+                <div class="stat-label">Past Questions</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange"></div>
+              <div class="stat-info">
+                <div class="stat-value" id="statTutorials">—</div>
+                <div class="stat-label">Tutorials</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── UPLOAD SECTION ── -->
+        <section id="upload" class="content-section active">
+
+          <div class="form-card">
+            <div class="form-card-title">
+              ⬆ Upload New Resource
+            </div>
+
+            <div class="form-group">
+              <label>Title <span style="color:#dc2626">*</span></label>
+              <input type="text" id="title" placeholder="e.g. Introduction to Programming — Week 1" />
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+              <div class="form-group">
+                <label>Course Code <span style="color:#dc2626">*</span></label>
+                <input type="text" id="course" placeholder="e.g. COM 101" />
+              </div>
+              <div class="form-group">
+                <label>Category <span style="color:#dc2626">*</span></label>
+                <select id="category">
+                  <option value="materials"> Course Materials</option>
+                  <option value="questions"> Past Questions</option>
+                  <option value="tutorials"> Tutorials</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Resource Type <span style="color:#dc2626">*</span></label>
+              <input type="text" id="type" placeholder="e.g. PDF Notes, Exam Paper, Video Tutorial, Slide Deck" />
+            </div>
+
+            <div class="form-group">
+              <label>Description <span style="color:#dc2626">*</span></label>
+              <textarea id="desc" rows="3" placeholder="Brief description of what this resource covers…"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Attach File (PDF, DOCX, HTML — Max 50MB)</label>
+              <div class="file-upload-area" id="fileDropArea" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon" id="uploadIcon">📁</div>
+                <div class="upload-text" id="uploadText">Click to browse or drag & drop a file</div>
+                <div class="upload-hint">Supports PDF, DOCX, DOC, HTM, HTML</div>
+              </div>
+              <input type="file" id="fileInput" class="file-input-hidden" accept=".pdf,.docx,.doc,.htm,.html" />
+            </div>
+
+            <button class="submit-btn" onclick="uploadResource()" id="uploadBtn">
+              ⬆ Upload Resource
+            </button>
+            <div id="uploadMsg"></div>
+          </div>
+
+        </section>
+
+        <!-- ── MANAGE SECTION ── -->
+        <section id="manage" class="content-section">
+
+          <div class="manage-toolbar">
+            <h3>All Resources</h3>
+            <div class="filter-group">
+              <label>Filter by category:</label>
+              <select class="filter-select" id="filterCategory" onchange="loadResources()">
+                <option value="materials"> Course Materials</option>
+                <option value="questions"> Past Questions</option>
+                <option value="tutorials"> Tutorials</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="resourceTable" class="resource-table"></div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="Admin.js"></script>
+</body>
+</html>

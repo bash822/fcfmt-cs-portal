@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — FCFMT CS Portal</title>
+  <link rel="stylesheet" href="Signup.css" />
+  <script src="https://kit.fontawesome.com/316e4f1d06.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Top Banner -->
+  <div class="signup-banner">
+    <div class="banner-logo"><i class="fa-solid fa-laptop-code" style="color: rgb(255, 255, 255);"></i></div>
+    <div>
+      <div class="banner-title">FCFMT Computer Department Platform</div>
+      <div class="banner-sub"> Federal College of Fisheries and Marine Technology</div>
+    </div>
+  </div>
+
+  <div class="signup-container">
+    <div class="signup-card">
+
+      <!-- Header -->
+      <div class="form-header">
+        <div class="form-header-icon"><i class="fa-solid fa-graduation-cap" style="color: rgb(255, 255, 255);"></i></div>
+        <div>
+          <h1>Create Your Student Account</h1>
+          <p>Fill in the details below to register and access your learning dashboard</p>
+        </div>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="step-row">
+        <div class="step active" id="step-indicator-1">
+          <div class="step-num">1</div>
+          <div class="step-label">Personal Info</div>
+        </div>
+        <div class="step-line" id="step-line-1"></div>
+        <div class="step" id="step-indicator-2">
+          <div class="step-num">2</div>
+          <div class="step-label">Academic Info</div>
+        </div>
+        <div class="step-line" id="step-line-2"></div>
+        <div class="step" id="step-indicator-3">
+          <div class="step-num">3</div>
+          <div class="step-label">Account Setup</div>
+        </div>
+      </div>
+
+      <form id="signupForm" class="signup-form" novalidate>
+
+        <!-- ── STEP 1: Personal Info ── -->
+        <div class="form-section active" id="formStep1">
+          <div class="form-section-title">
+             Personal Information
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="firstName">First Name <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="text" id="firstName" placeholder="Enter first name" autocomplete="given-name" />
+              </div>
+              <small class="error" id="firstNameError"></small>
+            </div>
+
+            <div class="input-group">
+              <label for="lastName">Last Name <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="text" id="lastName" placeholder="Enter last name" autocomplete="family-name" />
+              </div>
+              <small class="error" id="lastNameError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="dob">Date of Birth <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="date" id="dob" />
+              </div>
+              <small class="error" id="dobError"></small>
+            </div>
+
+            <div class="input-group">
+              <label for="gender">Gender <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <select id="gender">
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <small class="error" id="genderError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="phone">Phone Number <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="tel" id="phone" placeholder="+234 800 000 0000" autocomplete="tel" />
+              </div>
+              <small class="error" id="phoneError"></small>
+            </div>
+
+            <div class="input-group">
+              <label for="email">Email Address <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="email" id="email" placeholder="your@email.com" autocomplete="email" />
+              </div>
+              <small class="error" id="emailError"></small>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="address">Home Address <span style="color:#dc2626">*</span></label>
+            <textarea id="address" class="no-icon" rows="2" placeholder="Enter your home address"></textarea>
+            <small class="error" id="addressError"></small>
+          </div>
+
+          <div class="form-nav">
+            <div></div>
+            <button type="button" class="btn-next" onclick="nextStep(1)">
+              Next: Academic Info 
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 2: Academic Info ── -->
+        <div class="form-section" id="formStep2">
+          <div class="form-section-title">
+            <i class="fa-solid fa-graduation-cap" style="color: rgb(255, 255, 255);"></i> Academic Information
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="matricNumber">Matric Number <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="text" id="matricNumber" placeholder="e.g. 2022/CS/0123" />
+              </div>
+              <small class="error" id="matricError"></small>
+            </div>
+
+            <div class="input-group">
+              <label for="department">Department <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <select id="department">
+                  <option value="">Select department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Software Engineering">Software Engineering</option>
+                  <option value="Cyber Security">Cyber Security</option>
+                  <option value="Information Technology">Information Technology</option>
+                </select>
+              </div>
+              <small class="error" id="departmentError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="level">Level <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <select id="level">
+                  <option value="">Select level</option>
+                  <option value="100">100 Level</option>
+                  <option value="200">200 Level</option>
+                  <option value="300">300 Level</option>
+                  <option value="400">400 Level</option>
+                  <option value="500">500 Level</option>
+                </select>
+              </div>
+              <small class="error" id="levelError"></small>
+            </div>
+
+            <div class="input-group">
+              <label for="session">Academic Session</label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <select id="session">
+                  <option value="">Select session</option>
+                  <option value="2024/2025">2024/2025</option>
+                  <option value="2023/2024">2023/2024</option>
+                  <option value="2022/2023">2022/2023</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <button type="button" class="btn-prev" onclick="prevStep(2)">
+              Back
+            </button>
+            <button type="button" class="btn-next" onclick="nextStep(2)">
+              Next: Account Setup 
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 3: Account Setup ── -->
+        <div class="form-section" id="formStep3">
+          <div class="form-section-title">
+            <i class="fa-solid fa-key" style="color: rgb(255, 255, 255);"></i> Account Credentials
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="password">Password <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="password" id="password" placeholder="Min. 6 characters" autocomplete="new-password" />
+              </div>
+              <small class="error" id="passwordError"></small>
+            </div>
+
+            <div class="input-group">
+              <label for="confirmPassword">Confirm Password <span style="color:#dc2626">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"></span>
+                <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" />
+              </div>
+              <small class="error" id="confirmPasswordError"></small>
+            </div>
+          </div>
+
+          <!-- Password Strength -->
+          <div id="passwordStrengthWrap" style="display:none; margin-bottom: 8px;">
+            <div style="font-size:12px; color: #64748b; margin-bottom: 6px;">Password strength:</div>
+            <div style="height:5px; border-radius:4px; background:#e2e8f0; overflow:hidden;">
+              <div id="strengthBar" style="height:100%; width:0; border-radius:4px; transition:all 0.3s;"></div>
+            </div>
+            <div id="strengthText" style="font-size:12px; margin-top:4px;"></div>
+          </div>
+
+          <div class="terms-row">
+            <label class="terms-label">
+              <input type="checkbox" id="terms" />
+              I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a> of the FCFMT CS Portal
+            </label>
+            <small class="error" id="termsError"></small>
+          </div>
+
+          <div class="form-nav">
+            <button type="button" class="btn-prev" onclick="prevStep(3)">
+               Back
+            </button>
+            <button type="submit" class="signup-btn" id="submitBtn">
+               Create My Account
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <p class="login-text">
+        Already have an account? <a href="Loginpg.html">Login here </a>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="signup.js"></script>
+</body>
+</html>

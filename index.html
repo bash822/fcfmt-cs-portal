@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCFMT Computer Department Platform</title>
+  <link rel="stylesheet" href="landingpg.css" />
+  <script src="https://kit.fontawesome.com/316e4f1d06.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-brand">
+      <div class="nav-logo"><i class="fa-solid fa-laptop-code" style="color: rgb(255, 255, 255);"></i></div>
+      <div>
+        <div class="nav-brand-name">FCFMT Portal</div>
+        <div class="nav-brand-sub">Computer Department</div>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#resources" class="nav-link">Resources</a>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="Loginpg.html" class="btn-nav-login">Login</a>
+      <a href="signup.html" class="btn-nav-signup">Sign Up </a>
+    </div>
+
+    <button class="nav-mobile-toggle" id="mobileMenuBtn" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-inner">
+      <!-- Left Content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow" style="animation: fadeUp 0.8s 0.05s both;">
+          <div class="eyebrow-dot"></div>
+          Federal College of Fisheries and Marine Technology
+        </div>
+
+        <h1 class="hero-title">
+          Your Gateway to<br>
+          <span class="accent">Smarter Learning</span>
+        </h1>
+
+        <p class="hero-desc">
+          The official digital hub for Computer Department students. Access lecture notes,
+          past exam questions, video tutorials, and course resources — all in one modern,
+          searchable platform designed for academic success.
+        </p>
+
+        <div class="hero-cta">
+          <a href="signup.html" class="btn-primary">
+            Get Started Free
+            <span></span>
+          </a>
+          <a href="Loginpg.html" class="btn-secondary">
+            <span></span>
+            Student Login
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value" data-target="12">0</div>
+            <div class="stat-label">Active Courses</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" data-target="200">0</div>
+            <div class="stat-label">Resources</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" data-target="4">0</div>
+            <div class="stat-label">Departments</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" data-target="500">0</div>
+            <div class="stat-label">Students</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="hero-card-wrap">
+        <div class="hero-card">
+          <div class="hero-card-title">
+            <div class="hc-icon"><i class="fa-solid fa-graduation-cap" style="color: rgb(255, 255, 255);"></i></div>
+            Student Resources Hub
+          </div>
+
+          <ul class="feature-list">
+            <li>
+              <div class="feature-icon"><i class="fa-solid fa-book" style="color: rgb(255, 255, 255);"></i></div>
+              <div class="feature-text">
+                <strong>Course Materials</strong>
+                <span>Lecture notes, slides & references</span>
+              </div>
+            </li>
+            <li>
+              <div class="feature-icon"><i class="fa-solid fa-pen-to-square" style="color: rgb(255, 255, 255);"></i></div>
+              <div class="feature-text">
+                <strong>Past Questions</strong>
+                <span>Exam papers from previous sessions</span>
+              </div>
+            </li>
+            <li>
+              <div class="feature-icon"><i class="fa-solid fa-video" style="color: rgb(255, 255, 255);"></i></div>
+              <div class="feature-text">
+                <strong>Video Tutorials</strong>
+                <span>Step-by-step learning videos</span>
+              </div>
+            </li>
+            <li>
+              <div class="feature-icon"><i class="fa-solid fa-bookmark" style="color: rgb(255, 255, 255);"></i></div>
+              <div class="feature-text">
+                <strong>Save & Bookmark</strong>
+                <span>Keep your favourite resources handy</span>
+              </div>
+            </li>
+            <li>
+              <div class="feature-icon"><i class="fa-solid fa-search" style="color: rgb(255, 255, 255);"></i></div>
+              <div class="feature-text">
+                <strong>Smart Search</strong>
+                <span>Find anything by course or title</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="features-inner">
+      <div class="reveal">
+        <span class="section-label">Why Use the Platform</span>
+        <h2 class="section-title">Everything You Need<br>to Excel Academically</h2>
+        <p class="section-sub">
+          Built specifically for students of the Computer Department at FCFMT —
+          clean, fast, and always up to date with fresh materials from your lecturers.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <span class="fc-icon"><i class="fa-solid fa-book" style="color: rgb(255, 255, 255);"></i></span>
+          <div class="fc-title">Organized Course Materials</div>
+          <div class="fc-desc">
+            All your lecture notes, handouts, and reference documents neatly organized by course code so you never lose a thing.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <span class="fc-icon"><i class="fa-solid fa-list-check" style="color: rgb(255, 255, 255);"></i></span>
+          <div class="fc-title">Past Exam Questions</div>
+          <div class="fc-desc">
+            Prepare smarter with years of past exam questions. Identify patterns, understand question styles, and ace your papers.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <span class="fc-icon"><i class="fa-solid fa-video" style="color: rgb(255, 255, 255);"></i></span>
+          <div class="fc-title">Interactive Tutorials</div>
+          <div class="fc-desc">
+            Watch topic-specific tutorials covering programming, networking, database management, and more at your own pace.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <span class="fc-icon"><i class="fa-solid fa-bookmark" style="color: rgb(255, 255, 255);"></i></span>
+          <div class="fc-title">Personal Saved List</div>
+          <div class="fc-desc">
+            Bookmark your most important resources for quick access during revision periods and exam preparation.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <span class="fc-icon"><i class="fa-solid fa-lock" style="color: rgb(255, 255, 255);"></i></span>
+          <div class="fc-title">Secure Student Access</div>
+          <div class="fc-desc">
+            Log in with your matric number or email. Your data is protected and access is restricted to registered students only.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <span class="fc-icon"><i class="fa-solid fa-mobile" style="color: rgb(255, 255, 255);"></i></span>
+          <div class="fc-title">Mobile Friendly</div>
+          <div class="fc-desc">
+            Access the platform seamlessly on any device — whether on your phone, tablet, or laptop, the experience stays smooth.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="about">
+    <div class="cta-inner">
+      <div class="cta-box reveal">
+        <h2>Ready to Start Learning Smarter?</h2>
+        <p>
+          Join hundreds of Computer Department students already using the platform
+          to access quality resources, prepare for exams, and stay ahead in their courses.
+        </p>
+        <div class="cta-buttons">
+          <a href="signup.html" class="btn-white">
+            Create Free Account 
+          </a>
+          <a href="Loginpg.html" class="btn-outline-white">
+             Login to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <strong>FCFMT Computer Department Platform</strong> ·     Federal College of Fisheries and Marine Technology
+    </div>
+    <div class="footer-links">
+      <a href="Loginpg.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+      <a href="#">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="landingpg.js"></script>
+</body>
+</html>

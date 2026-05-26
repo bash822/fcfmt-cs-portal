@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — FCFMT CS Portal</title>
+  <link rel="stylesheet" href="Loginpg.css" />
+  <script src="https://kit.fontawesome.com/316e4f1d06.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="login-wrap">
+
+    <!-- Left Branding Panel -->
+    <div class="login-panel">
+      <div class="panel-logo">
+        <div class="panel-logo-icon"><i class="fa-solid fa-laptop-code" style="color: rgb(255, 255, 255);"></i></div>
+        <div>
+          <div class="panel-logo-text">FCFMT CS Portal</div>
+          <div class="panel-logo-sub">Computer Department</div>
+        </div>
+      </div>
+
+      <div class="panel-content">
+        <h2>Welcome Back, Student</h2>
+        <p>
+          Log in to access your course materials, past questions,
+          video tutorials, and saved resources — all in one place.
+        </p>
+
+        <div class="panel-features">
+          <div class="panel-feature">
+            <div class="pf-icon"><i class="fa-solid fa-book" style="color: rgb(255, 255, 255);"></i></div>
+            Lecture notes & course materials
+          </div>
+          <div class="panel-feature">
+            <div class="pf-icon"><i class="fa-solid fa-list-check" style="color: rgb(255, 255, 255);"></i></div>
+            Past exam questions archive
+          </div>
+          <div class="panel-feature">
+            <div class="pf-icon"><i class="fa-solid fa-video" style="color: rgb(255, 255, 255);"></i></div>
+            Video tutorials on demand
+          </div>
+          <div class="panel-feature">
+            <div class="pf-icon"><i class="fa-solid fa-bookmark" style="color: rgb(255, 255, 255);"></i></div>
+            Save & organise your resources
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        © 2025 FCFMT Computer Department · All rights reserved
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="login-form-wrap">
+      <div class="form-header">
+        <h1>Student Login</h1>
+        <p>Enter your credentials to access your dashboard</p>
+      </div>
+
+      <form id="loginForm" class="login-form" autocomplete="on">
+
+        <div class="input-group">
+          <label for="username">Matric Number or Email</label>
+          <div class="input-wrap">
+            <span class="input-icon"></span>
+            <input
+              type="text"
+              id="username"
+              placeholder="e.g. 2024/ND/CS/012"
+              autocomplete="username"
+            />
+          </div>
+          <small class="error" id="usernameError"></small>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon"></span>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+          </div>
+          <small class="error" id="passwordError"></small>
+        </div>
+
+        <div class="remember-row">
+          <label>
+            <input type="checkbox" id="rememberMe" />
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span id="loginBtnText">Login to Dashboard</span>
+        </button>
+
+        <div class="divider">or</div>
+
+        <p class="signup-text">
+          Don't have an account? <a href="signup.html">Create one free </a>
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script src="Loginpg.js"></script>
+</body>
+</html>

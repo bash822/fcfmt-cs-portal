@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — CS Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/316e4f1d06.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="app">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-laptop-code" style="color: rgb(255, 255, 255);"></i></div>
+        <div>
+          <h1>FCFMT Portal</h1>
+          <p>Computer Department</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-label">Main Menu</div>
+        <button class="nav-link active" data-section="dashboard">
+          <span class="nav-icon"><i class="fa-solid fa-house" style="color: rgb(255, 255, 255);"></i></span> Dashboard
+        </button>
+        <button class="nav-link" data-section="materials">
+          <span class="nav-icon"><i class="fa-solid fa-book" style="color: rgb(255, 255, 255);"></i></span> Course Materials
+        </button>
+        <button class="nav-link" data-section="past-questions">
+          <span class="nav-icon"><i class="fa-solid fa-file-alt" style="color: rgb(255, 255, 255);"></i></span> Past Questions
+        </button>
+        <button class="nav-link" data-section="tutorials">
+          <span class="nav-icon"><i class="fa-solid fa-video" style="color: rgb(255, 255, 255);"></i></span> Tutorials
+        </button>
+
+        <div class="nav-label" style="margin-top:8px;">My Account</div>
+        <button class="nav-link" data-section="saved">
+          <span class="nav-icon"><i class="fa-solid fa-bookmark" style="color: rgb(255, 255, 255);"></i></span> Saved Items
+        </button>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-card">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div>
+            <div class="user-name" id="sidebarUserName">Student</div>
+            <div class="user-role">CS Department</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <span class="logout-icon"><i class="fa-solid fa-sign-out-alt"></i></span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button class="menu-toggle" onclick="openSidebar()">☰</button>
+          <div class="topbar-left">
+            <h2 id="welcomeHeading">Welcome, Student</h2>
+            <p>Access your courses, materials, and tutorials in one place.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <span class="search-icon"><i class="fa-solid fa-search"></i></span>
+            <input type="text" id="searchInput" placeholder="Search by course or title…" />
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+
+        <!-- ── DASHBOARD ── -->
+        <section id="dashboard" class="content-section active">
+
+          <!-- Hero -->
+          <div class="dash-hero">
+            <div class="hero-badge">
+               Computer Science Learning Platform
+            </div>
+            <h3>Your Learning Hub is Ready</h3>
+            <p>Find lecture notes, past exam questions, and tutorials for all your courses in one place.</p>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="cards">
+            <article class="card">
+              <div class="card-icon"><i class="fa-solid fa-book" style="color: rgb(255, 255, 255);"></i></div>
+              <h4>Available Courses</h4>
+              <div class="card-value" id="totalCoursesCount">—</div>
+              <div class="card-sub">Active CS courses</div>
+            </article>
+            <article class="card">
+              <div class="card-icon"><i class="fa-solid fa-plus" style="color: rgb(255, 255, 255);"></i></div>
+              <h4>New Materials</h4>
+              <div class="card-value" id="newMaterialsCount">—</div>
+              <div class="card-sub">Uploads this week</div>
+            </article>
+            <article class="card">
+              <div class="card-icon"><i class="fa-solid fa-bookmark" style="color: rgb(255, 255, 255);"></i></div>
+              <h4>Saved Items</h4>
+              <div class="card-value" id="savedCount">0</div>
+              <div class="card-sub">Bookmarked resources</div>
+            </article>
+          </div>
+
+          <!-- Quick Access -->
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-title"> Quick Access</div>
+            <div class="quick-links">
+              <button class="quick-link" onclick="navigateTo('materials')">
+                <span class="quick-link-icon"><i class="fa-solid fa-book" style="color: rgb(19, 18, 68);"></i></span>
+                View Materials
+              </button>
+              <button class="quick-link" onclick="navigateTo('past-questions')">
+                <span class="quick-link-icon"><i class="fa-solid fa-file-alt" style="color: rgb(19, 18, 68);"></i></span>
+                Past Questions
+              </button>
+              <button class="quick-link" onclick="navigateTo('tutorials')">
+                <span class="quick-link-icon"><i class="fa-solid fa-video" style="color: rgb(19, 18, 68);"></i></span>
+                Tutorials
+              </button>
+              <button class="quick-link" onclick="navigateTo('saved')">
+                <span class="quick-link-icon"><i class="fa-solid fa-bookmark" style="color: rgb(19, 18, 68);"></i></span>
+                Saved Items
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Updates -->
+          <div class="panel">
+            <div class="panel-title"> Recent Updates</div>
+            <ul class="updates-list" id="recentList"></ul>
+          </div>
+
+        </section>
+
+        <!-- ── COURSE MATERIALS ── -->
+        <section id="materials" class="content-section">
+          <div class="section-header">
+            <h3> Course Materials</h3>
+            <p>Lecture notes, textbooks, and handouts for all your courses</p>
+          </div>
+          <div id="materialsList" class="resource-grid"></div>
+        </section>
+
+        <!-- ── PAST QUESTIONS ── -->
+        <section id="past-questions" class="content-section">
+          <div class="section-header">
+            <h3> Past Questions</h3>
+            <p>Previous exam papers to help you prepare better</p>
+          </div>
+          <div id="questionsList" class="resource-grid"></div>
+        </section>
+
+        <!-- ── TUTORIALS ── -->
+        <section id="tutorials" class="content-section">
+          <div class="section-header">
+            <h3> Tutorials</h3>
+            <p>Step-by-step video and interactive tutorials</p>
+          </div>
+          <div id="tutorialsList" class="resource-grid"></div>
+        </section>
+
+        <!-- ── SAVED ITEMS ── -->
+        <section id="saved" class="content-section">
+          <div class="section-header">
+            <h3> Saved Items</h3>
+            <p>Your bookmarked resources for quick access</p>
+          </div>
+          <div id="savedList" class="resource-grid"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="function.js"></script>
+</body>
+</html>
