@@ -1,8 +1,4 @@
-
-/* ============================================================
-   SIGNUP PAGE CSS
-   ============================================================ */
-
+ 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
@@ -42,7 +38,7 @@ body {
 
 a { text-decoration: none; color: inherit; }
 
-/* ── Animations ────────────────────────────────────────────── */
+/*   Animations   */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -53,7 +49,7 @@ a { text-decoration: none; color: inherit; }
   to   { opacity: 1; }
 }
 
-/* ── Top Banner ────────────────────────────────────────────── */
+/*   Top Banner   */
 .signup-banner {
   background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
   padding: 14px 24px;
@@ -90,7 +86,7 @@ a { text-decoration: none; color: inherit; }
   color: var(--blue-300);
 }
 
-/* ── Container ─────────────────────────────────────────────── */
+/*   Container  */
 .signup-container {
   max-width: 800px;
   margin: 0 auto;
@@ -107,7 +103,7 @@ a { text-decoration: none; color: inherit; }
   animation: fadeUp 0.6s 0.1s both;
 }
 
-/* ── Form Header ───────────────────────────────────────────── */
+/*   Form Header   */
 .form-header {
   border-bottom: 1px solid var(--gray-200);
   padding-bottom: 22px;
@@ -142,7 +138,7 @@ a { text-decoration: none; color: inherit; }
   margin-top: 3px;
 }
 
-/* ── Step Indicator ────────────────────────────────────────── */
+/*   Step Indicator   */
 .step-row {
   display: flex;
   align-items: center;
@@ -203,7 +199,7 @@ a { text-decoration: none; color: inherit; }
 
 .step-line.done { background: #22c55e; }
 
-/* ── Form Sections ─────────────────────────────────────────── */
+/*   Form Sections  */
 .form-section {
   display: none;
   animation: fadeUp 0.4s ease both;
@@ -225,7 +221,7 @@ a { text-decoration: none; color: inherit; }
   gap: 8px;
 }
 
-/* ── Form Grid ─────────────────────────────────────────────── */
+/* Form Grid   */
 .signup-form {
   display: flex;
   flex-direction: column;
@@ -317,14 +313,14 @@ a { text-decoration: none; color: inherit; }
   display: block;
 }
 
-/* ── No-icon inputs ────────────────────────────────────────── */
+/*   No-icon inputs   */
 .input-group input.no-icon,
 .input-group select.no-icon,
 .input-group textarea.no-icon {
   padding-left: 14px;
 }
 
-/* ── Terms ─────────────────────────────────────────────────── */
+/*  Terms   */
 .terms-row {
   display: flex;
   flex-direction: column;
@@ -353,7 +349,7 @@ a { text-decoration: none; color: inherit; }
 .terms-label a { color: var(--blue-500); font-weight: 600; }
 .terms-label a:hover { text-decoration: underline; }
 
-/* ── Navigation Buttons ────────────────────────────────────── */
+/*   Navigation Buttons   */
 .form-nav {
   display: flex;
   gap: 12px;
@@ -415,7 +411,7 @@ a { text-decoration: none; color: inherit; }
   transform: none;
 }
 
-/* ── Login Link ────────────────────────────────────────────── */
+/*  Login Link  */
 .login-text {
   text-align: center;
   font-size: 13px;
@@ -430,7 +426,7 @@ a { text-decoration: none; color: inherit; }
 
 .login-text a:hover { color: var(--blue-700); }
 
-/* ── Responsive ────────────────────────────────────────────── */
+/* Responsive   */
 @media (max-width: 680px) {
   .form-row, .form-row-3 { grid-template-columns: 1fr; }
   .signup-card { padding: 24px 20px; }

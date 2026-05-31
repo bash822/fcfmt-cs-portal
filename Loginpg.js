@@ -1,5 +1,4 @@
-// Loginpg.js — Login page logic
-
+ 
 const API_URL = "/api";
 
 const loginForm     = document.getElementById("loginForm");
@@ -8,7 +7,7 @@ const passwordInput = document.getElementById("password");
 const loginBtn      = document.getElementById("loginBtn");
 const loginBtnText  = document.getElementById("loginBtnText");
 
-// ── Form Submit ───────────────────────────────────────────────
+//   Form Submit  
 loginForm.addEventListener("submit", async function (e) {
   e.preventDefault();
   clearErrors();
@@ -67,7 +66,7 @@ loginForm.addEventListener("submit", async function (e) {
   }
 });
 
-// ── Remember Me ───────────────────────────────────────────────
+//  Remember Me  
 const rememberMe    = document.getElementById("rememberMe");
 const savedUsername = localStorage.getItem("rememberedUser");
 
@@ -84,7 +83,7 @@ loginForm.addEventListener("submit", () => {
   }
 });
 
-// ── Helpers ───────────────────────────────────────────────────
+//  Helpers  
 function showError(id, message) {
   const el = document.getElementById(id);
   if (el) el.textContent = message;
@@ -104,7 +103,7 @@ function setLoading(loading) {
   }
 }
 
-// ── Input focus animations ────────────────────────────────────
+//  Input focus animations  
 [usernameInput, passwordInput].forEach(input => {
   if (!input) return;
   input.addEventListener("focus", () => {

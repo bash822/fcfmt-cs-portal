@@ -32,11 +32,11 @@ const bcrypt  = require("bcryptjs");
 const jwt     = require("jsonwebtoken");
 const multer  = require("multer");
 
-// ── lowdb (v1 sync API — CommonJS compatible) ─────────────────
+//   lowdb (v1 sync API — CommonJS compatible)  
 const low    = require("lowdb");
 const FileSync = require("lowdb/adapters/FileSync");
 
-// ── Config ────────────────────────────────────────────────────
+//   Config  
 const PORT        = process.env.PORT || 3000;
 const JWT_SECRET  = process.env.JWT_SECRET || "fcfmt_cs_portal_secret_2025_change_me";
 const UPLOADS_DIR = path.join(__dirname, "uploads");
@@ -47,7 +47,7 @@ const DB_DIR      = path.join(__dirname, "data");
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 });
 
-// ── Database ──────────────────────────────────────────────────
+//   Database  
 const db = low(new FileSync(path.join(DB_DIR, "db.json")));
 
 db.defaults({
@@ -61,7 +61,7 @@ db.defaults({
   nextId: { user: 1, resource: 1 },
 }).write();
 
-// ── Multer (file uploads) ─────────────────────────────────────
+//   Multer (file uploads)  
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
   filename:    (_req, file, cb) => {
@@ -86,7 +86,7 @@ const upload = multer({
   limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB
 });
 
-// ── App ───────────────────────────────────────────────────────
+//   App  
 const app = express();
 
 app.use(cors({
@@ -340,8 +340,6 @@ app.post("/api/saved/toggle", authenticate, (req, res) => {
 
 //  ADMIN ROUTES  (authenticated + isAdmin)
  
-
-// GET /api/admin/resources  — all resources (all categories)
 app.get("/api/admin/resources", authenticate, adminOnly, (req, res) => {
   try {
     return res.json(db.get("resources").value());

@@ -1,8 +1,7 @@
-// function.js — Dashboard logic
-
+ 
 const API_URL = "/api";
 
-// ── Auth Guard ────────────────────────────────────────────────
+//   Auth Guard  
 const token = localStorage.getItem("token");
 const user  = JSON.parse(localStorage.getItem("user") || "null");
 
@@ -10,7 +9,7 @@ if (!token || !user) {
   window.location.href = "Loginpg.html";
 }
 
-// ── DOM References ────────────────────────────────────────────
+//   DOM References  
 const welcomeHeading  = document.getElementById("welcomeHeading");
 const sidebarUserName = document.getElementById("sidebarUserName");
 const userAvatar      = document.getElementById("userAvatar");
@@ -27,7 +26,7 @@ const sections        = document.querySelectorAll(".content-section");
 let savedIds = new Set();
 let allResources = { materials: [], questions: [], tutorials: [] };
 
-// ── Set User Info ─────────────────────────────────────────────
+//   Set User Info  
 if (user) {
   const name = user.name || user.firstName || "Student";
   if (welcomeHeading)  welcomeHeading.textContent  = `Welcome back, ${name} 👋`;
@@ -35,7 +34,7 @@ if (user) {
   if (userAvatar)      userAvatar.textContent        = name.charAt(0).toUpperCase();
 }
 
-// ── API Helpers ───────────────────────────────────────────────
+//   API Helpers  
 async function apiGet(path) {
   try {
     const res = await fetch(`${API_URL}${path}`, {
@@ -71,7 +70,7 @@ async function apiPost(path, body) {
   }
 }
 
-// ── Recent Updates ────────────────────────────────────────────
+//   Recent Updates  
 function renderRecent() {
   if (!recentList) return;
   const updates = [
@@ -91,7 +90,7 @@ function renderRecent() {
   `).join("");
 }
 
-// ── File Button ───────────────────────────────────────────────
+//   File Button  
 function createFileButton(item) {
   if (!item.file) {
     return `<span class="no-file">No file available yet</span>`;
@@ -114,7 +113,7 @@ function createFileButton(item) {
   return `<a href="${item.file}" target="_blank" class="file-btn view-btn">📄 View File</a>`;
 }
 
-// ── Resource Card ─────────────────────────────────────────────
+//   Resource Card  
 function createCard(item, category) {
   const isSaved = savedIds.has(item.id);
 
@@ -147,7 +146,7 @@ function createCard(item, category) {
   `;
 }
 
-// ── Render Section ────────────────────────────────────────────
+//   Render Section  
 function renderSection(items, container, category) {
   if (!container) return;
   const q = (searchInput?.value || "").toLowerCase();
@@ -180,7 +179,7 @@ function renderSection(items, container, category) {
   }).join("");
 }
 
-// ── Toggle Save ───────────────────────────────────────────────
+//   Toggle Save  
 async function toggleSave(resourceId, category, btn) {
   btn.disabled = true;
   btn.style.opacity = "0.6";
@@ -214,7 +213,7 @@ async function toggleSave(resourceId, category, btn) {
   }
 }
 
-// ── Load Saved ────────────────────────────────────────────────
+//   Load Saved  
 async function loadSaved() {
   if (!savedList) return;
   savedList.innerHTML = renderSkeletons(3);
@@ -256,7 +255,7 @@ async function loadSaved() {
   `).join("");
 }
 
-// ── Load All ──────────────────────────────────────────────────
+//   Load All  
 async function loadAll() {
   renderRecent();
 
@@ -307,7 +306,7 @@ async function loadAll() {
   }
 }
 
-// ── Navigation ────────────────────────────────────────────────
+//   Navigation  
 navLinks.forEach(link => {
   link.addEventListener("click", () => {
     navLinks.forEach(btn => btn.classList.remove("active"));
@@ -336,7 +335,7 @@ function navigateTo(sectionId) {
   if (sectionId === "saved") loadSaved();
 }
 
-// ── Search ────────────────────────────────────────────────────
+//   Search  
 let searchTimeout;
 searchInput?.addEventListener("input", () => {
   clearTimeout(searchTimeout);
@@ -363,7 +362,7 @@ searchInput?.addEventListener("input", () => {
   }, 350);
 });
 
-// ── Sidebar (mobile) ──────────────────────────────────────────
+//   Sidebar (mobile)    
 function openSidebar() {
   const sidebar = document.getElementById("sidebar");
   const overlay = document.getElementById("sidebarOverlay");
@@ -380,14 +379,14 @@ function closeSidebar() {
   document.body.style.overflow = "";
 }
 
-// ── Logout ────────────────────────────────────────────────────
+//   Logout  
 function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
   window.location.href = "index.html";
 }
 
-// ── Toast ─────────────────────────────────────────────────────
+//  Toast  
 function showToast(message, type = "info") {
   const container = document.getElementById("toastContainer");
   if (!container) return;
@@ -408,7 +407,7 @@ function showToast(message, type = "info") {
   }, 3000);
 }
 
-// ── Skeleton Loader ───────────────────────────────────────────
+// ── Skeleton Loader  
 function renderSkeletons(count) {
   return Array(count).fill("").map(() => `
     <div style="background:#fff; border-radius:18px; padding:22px; border:1px solid #e2e8f0;">
@@ -421,7 +420,7 @@ function renderSkeletons(count) {
   `).join("");
 }
 
-// ── Utils ─────────────────────────────────────────────────────
+//   Utils  
 function escapeHtml(str) {
   if (!str) return "";
   return String(str)
@@ -436,12 +435,12 @@ function getCategoryIcon(cat) {
   return icons[cat] || "";
 }
 
-// ── Init ──────────────────────────────────────────────────────
+//   Init  
 loadAll();
 updateDashboardStats();
 
 
-// ── Update Dashboard Stats ────────────────────────────────────
+//   Update Dashboard Stats  
 async function updateDashboardStats() {
   const resources = await apiGet("/resources");
   if (!resources) return;

@@ -1,8 +1,7 @@
-// landingpg.js — Landing Page Interactions
-
+ 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // ── Navbar Scroll Effect ──────────────────────────────────
+  //   Navbar Scroll Effect  
   const nav = document.getElementById("mainNav");
 
   window.addEventListener("scroll", () => {
@@ -13,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // ── Smooth scroll for nav links ────────────────────────────
+  //   Smooth scroll for nav links   //
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function (e) {
       const target = document.querySelector(this.getAttribute("href"));
@@ -24,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ── Animated Counter ───────────────────────────────────────
+  //   Animated Counter  
   function animateCounter(el, target, duration = 1600) {
     const suffix = target >= 100 ? "+" : "";
     let start = 0;
@@ -65,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Start after short delay anyway (in case already visible)
   setTimeout(startCounters, 800);
 
-  // ── Scroll Reveal ──────────────────────────────────────────
+  //   Scroll Reveal  
   const reveals = document.querySelectorAll(".reveal");
 
   const revealObs = new IntersectionObserver((entries) => {
@@ -89,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   reveals.forEach(el => revealObs.observe(el));
 
-  // ── Button Hover Lift ──────────────────────────────────────
+  //   Button Hover Lift  
   document.querySelectorAll(".btn-primary, .btn-secondary, .btn-white, .btn-outline-white").forEach(btn => {
     btn.addEventListener("mouseenter", () => {
       btn.style.willChange = "transform";
@@ -99,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ── Feature card stagger on scroll ────────────────────────
+  //   Feature card stagger on scroll  
   const featureCards = document.querySelectorAll(".feature-card");
   featureCards.forEach((card, i) => {
     card.style.transitionDelay = `${i * 60}ms`;
@@ -107,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-// ── Mobile Menu ────────────────────────────────────────────
+//  Mobile Menu  
 function toggleMobileMenu() {
   // Simple toggle — for a real app you'd build a slide-down menu
   const nav = document.getElementById("mainNav");

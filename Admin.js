@@ -1,16 +1,16 @@
-// Admin.js — Admin panel logic
+ 
 
 const API_URL = "/api";
 const token = localStorage.getItem("token");
 const user  = JSON.parse(localStorage.getItem("user") || "null");
 
-// ── Admin Guard ───────────────────────────────────────────────
+//   Admin Guard  
 if (!token || !user || !user.isAdmin) {
   alert("Access denied. Admins only.");
   window.location.href = "Loginpg.html";
 }
 
-// ── Navigation ────────────────────────────────────────────────
+//   Navigation  
 const navLinks = document.querySelectorAll(".nav-link");
 const sections = document.querySelectorAll(".content-section");
 const topbarTitle = document.getElementById("topbarTitle");
@@ -50,7 +50,7 @@ function navigateSection(id) {
   }
 }
 
-// ── File Upload Area ──────────────────────────────────────────
+//   File Upload Area  
 const fileInput    = document.getElementById("fileInput");
 const fileDropArea = document.getElementById("fileDropArea");
 const uploadIcon   = document.getElementById("uploadIcon");
@@ -93,7 +93,7 @@ fileDropArea?.addEventListener("drop", (e) => {
   }
 });
 
-// ── Upload Resource ───────────────────────────────────────────
+//   Upload Resource  
 async function uploadResource() {
   const title     = document.getElementById("title")?.value.trim();
   const course    = document.getElementById("course")?.value.trim();
@@ -174,7 +174,7 @@ function showMsg(text, type) {
   }
 }
 
-// ── Load Resources ────────────────────────────────────────────
+//   Load Resources  
 async function loadResources() {
   const category  = document.getElementById("filterCategory")?.value;
   const container = document.getElementById("resourceTable");
@@ -238,7 +238,7 @@ async function loadResources() {
   }
 }
 
-// ── Delete Resource ───────────────────────────────────────────
+//   Delete Resource  
 async function deleteResource(category, id) {
   if (!confirm("Are you sure you want to delete this resource? This cannot be undone.")) return;
 
@@ -260,7 +260,7 @@ async function deleteResource(category, id) {
   }
 }
 
-// ── Load Stats ────────────────────────────────────────────────
+//   Load Stats  
 async function loadStats() {
   try {
     const res  = await fetch(`${API_URL}/admin/resources`, {
@@ -281,7 +281,7 @@ async function loadStats() {
   }
 }
 
-// ── Sidebar (mobile) ──────────────────────────────────────────
+//   Sidebar (mobile)  
 function openSidebar() {
   const sidebar = document.getElementById("sidebar");
   const overlay = document.getElementById("sidebarOverlay");
@@ -298,14 +298,14 @@ function closeSidebar() {
   document.body.style.overflow = "";
 }
 
-// ── Logout ────────────────────────────────────────────────────
+//   Logout  
 function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
   window.location.href = "Loginpg.html";
 }
 
-// ── Toast ─────────────────────────────────────────────────────
+//  Toast  
 function showToast(message, type = "info") {
   let container = document.getElementById("toastContainer");
   if (!container) {
@@ -338,7 +338,7 @@ function showToast(message, type = "info") {
   }, 3500);
 }
 
-// ── Utils ─────────────────────────────────────────────────────
+//   Utils  
 function escapeHtml(str) {
   if (!str) return "";
   return String(str)

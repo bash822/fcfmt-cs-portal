@@ -1,6 +1,4 @@
-/* ============================================================
-   LANDING PAGE CSS
-   ============================================================ */
+
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap');
 
@@ -148,7 +146,7 @@ body::before {
   opacity: 0.08;
 }
 
-/* ── Grid Pattern ──────────────────────────────────────────── */
+/*   Grid Pattern   */
 .grid-bg {
   position: fixed;
   inset: 0;
@@ -161,7 +159,7 @@ body::before {
   mask-image: radial-gradient(ellipse at center, transparent 20%, black 80%);
 }
 
-/* ── Nav ───────────────────────────────────────────────────── */
+/*   Nav   */
 .nav {
   position: fixed;
   top: 0;
@@ -274,7 +272,7 @@ body::before {
   box-shadow: 0 6px 20px rgba(37,99,235,0.5);
 }
 
-/* ── Hero Section ──────────────────────────────────────────── */
+/*   Hero Section  */
 .hero-section {
   position: relative;
   z-index: 10;
@@ -420,7 +418,7 @@ body::before {
   margin-top: 2px;
 }
 
-/* ── Hero Card ─────────────────────────────────────────────── */
+/*   Hero Card  */
 /* .hero-card-wrap {
   animation: card-appear 0.9s 0.4s both;
 } */
@@ -514,7 +512,7 @@ body::before {
   color: rgba(255,255,255,0.45);
 }
 
-/* ── Features Section ──────────────────────────────────────── */
+/*   Features Section   */
 .features-section {
   position: relative;
   z-index: 10;
@@ -610,7 +608,7 @@ body::before {
   line-height: 1.6;
 }
 
-/* ── CTA Section ───────────────────────────────────────────── */
+/*   CTA Section   */
 .cta-section {
   position: relative;
   z-index: 10;
@@ -707,7 +705,7 @@ body::before {
   border-color: rgba(255,255,255,0.5);
 }
 
-/* ── Footer ────────────────────────────────────────────────── */
+/*   Footer   */
 .footer {
   position: relative;
   z-index: 10;
@@ -740,7 +738,7 @@ body::before {
 
 .footer-links a:hover { color: rgba(255,255,255,0.7); }
 
-/* ── Mobile Nav ────────────────────────────────────────────── */
+/*   Mobile Nav   */
 .nav-mobile-toggle {
   display: none;
   background: rgba(255,255,255,0.08);
@@ -756,7 +754,7 @@ body::before {
 
 .nav-mobile-toggle:hover { background: rgba(255,255,255,0.12); }
 
-/* ── Scroll Animations ─────────────────────────────────────── */
+/*   Scroll Animations   */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -768,7 +766,7 @@ body::before {
   transform: translateY(0);
 }
 
-/* ── Responsive ────────────────────────────────────────────── */
+/*   Responsive   */
 @media (max-width: 1024px) {
   .hero-title { font-size: 48px; }
   .features-grid { grid-template-columns: repeat(2, 1fr); }
