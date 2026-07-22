@@ -29,7 +29,7 @@ let allResources = { materials: [], questions: [], tutorials: [] };
 //   Set User Info  
 if (user) {
   const name = user.name || user.firstName || "Student";
-  if (welcomeHeading)  welcomeHeading.textContent  = `Welcome back, ${name} 👋`;
+  if (welcomeHeading)  welcomeHeading.textContent  = `Welcome back, ${name}`;
   if (sidebarUserName) sidebarUserName.textContent  = name;
   if (userAvatar)      userAvatar.textContent        = name.charAt(0).toUpperCase();
 }
@@ -74,12 +74,12 @@ async function apiPost(path, body) {
 function renderRecent() {
   if (!recentList) return;
   const updates = [
-    { text: "New lecture notes uploaded for COM 101.", icon: "📘" },
-    { text: "Past questions added for COM 201.", icon: "📝" },
-    { text: "New JavaScript tutorial available.", icon: "🎬" },
-    { text: "Lecture notes uploaded for COM 221.", icon: "📘" },
-    { text: "Past questions added for COM 225.", icon: "📝" },
-    { text: "New Python programming tutorial available.", icon: "🎬" },
+    { text: "New lecture notes uploaded for COM 101.", icon: "" },
+    { text: "Past questions added for COM 201.", icon: "" },
+    { text: "New JavaScript tutorial available.", icon: "" },
+    { text: "Lecture notes uploaded for COM 221.", icon: "" },
+    { text: "Past questions added for COM 225.", icon: "" },
+    { text: "New Python programming tutorial available.", icon: "" },
   ];
 
   recentList.innerHTML = updates.map(u => `
@@ -100,17 +100,17 @@ function createFileButton(item) {
 
   if (f.endsWith(".pdf")) {
     return `
-      <a href="${item.file}" target="_blank" class="file-btn view-btn">📄 View PDF</a>
+      <a href="${item.file}" target="_blank" class="file-btn view-btn"> View PDF</a>
       <a href="${item.file}" download class="file-btn download-btn">⬇ Download</a>
     `;
   }
   if (f.endsWith(".docx") || f.endsWith(".doc")) {
-    return `<a href="${item.file}" download class="file-btn download-btn">⬇ Download Doc</a>`;
+    return `<a href="${item.file}" download class="file-btn download-btn"> Download Doc</a>`;
   }
   if (f.endsWith(".htm") || f.endsWith(".html")) {
-    return `<a href="${item.file}" target="_blank" class="file-btn watch-btn">▶ Watch Tutorial</a>`;
+    return `<a href="${item.file}" target="_blank" class="file-btn watch-btn"> Watch Tutorial</a>`;
   }
-  return `<a href="${item.file}" target="_blank" class="file-btn view-btn">📄 View File</a>`;
+  return `<a href="${item.file}" target="_blank" class="file-btn view-btn"> View File</a>`;
 }
 
 //   Resource Card  
@@ -118,9 +118,9 @@ function createCard(item, category) {
   const isSaved = savedIds.has(item.id);
 
   const categoryIcon = {
-    materials: "📘",
-    questions: "📝",
-    tutorials: "🎬",
+    materials: "",
+    questions: "",
+    tutorials: "",
   }[category] || "";
 
   return `
@@ -139,7 +139,7 @@ function createCard(item, category) {
           onclick="toggleSave(${item.id}, '${category}', this)"
           data-id="${item.id}"
         >
-          ${isSaved ? "✓ Saved" : "🔖 Save"}
+          ${isSaved ? "✓ Saved" : " Save"}
         </button>
       </div>
     </article>
@@ -195,10 +195,10 @@ async function toggleSave(resourceId, category, btn) {
     savedIds.add(resourceId);
     btn.textContent = "✓ Saved";
     btn.classList.add("saved");
-    showToast("Resource saved! 🔖", "success");
+    showToast("Resource saved! ", "success");
   } else {
     savedIds.delete(resourceId);
-    btn.textContent = "🔖 Save";
+    btn.textContent = " Save";
     btn.classList.remove("saved");
     showToast("Removed from saved.", "info");
   }
@@ -227,7 +227,7 @@ async function loadSaved() {
   if (items.length === 0) {
     savedList.innerHTML = `
       <div style="grid-column:1/-1; text-align:center; padding:48px 24px; color:#94a3b8;">
-        <div style="font-size:40px; margin-bottom:14px;">🔖</div>
+        <div style="font-size:40px; margin-bottom:14px;"></div>
         <div style="font-size:15px; font-weight:600; color:#64748b;">No saved items yet.</div>
         <div style="font-size:13px; margin-top:6px;">Browse materials and click "Save" to bookmark them here.</div>
       </div>
@@ -240,7 +240,7 @@ async function loadSaved() {
       <div class="resource-card-tag">${getCategoryIcon(item.category)} ${item.category || ""}</div>
       <h4>${escapeHtml(item.title)}</h4>
       <div class="meta">
-        <span>📘 ${escapeHtml(item.course)}</span>
+        <span> ${escapeHtml(item.course)}</span>
         <span>🏷 ${escapeHtml(item.type)}</span>
       </div>
       <p class="desc">${escapeHtml(item.desc || "")}</p>
@@ -394,7 +394,7 @@ function showToast(message, type = "info") {
   const toast = document.createElement("div");
   toast.className = `toast ${type}`;
   toast.innerHTML = `
-    <span>${type === "success" ? "✅" : type === "error" ? "❌" : "ℹ️"}</span>
+    <span>${type === "success" ? "" : type === "error" ? "" : ""}</span>
     <span>${message}</span>
   `;
   container.appendChild(toast);
@@ -431,7 +431,7 @@ function escapeHtml(str) {
 }
 
 function getCategoryIcon(cat) {
-  const icons = { materials: "📘", questions: "📝", tutorials: "🎬" };
+  const icons = { materials: "", questions: "", tutorials: "" };
   return icons[cat] || "";
 }
 

@@ -1,24 +1,4 @@
-
-/**
- * server.js — FCFMT CS Portal Backend
- * Node.js + Express + lowdb (JSON file store)
- *
- * Endpoints exposed:
- *   POST   /api/auth/signup
- *   POST   /api/auth/login
- *
- *   GET    /api/resources          (student — all resources, optional ?q=)
- *   GET    /api/saved              (student — their saved list)
- *   POST   /api/saved/toggle       (student — save / unsave a resource)
- *
- *   GET    /api/admin/resources    (admin — all resources)
- *   POST   /api/admin/resources    (admin — upload new resource + optional file)
- *   DELETE /api/admin/resources/:category/:id  (admin — delete resource)
- *
- * Usage:
- *   node server.js          (default port 3000)
- *   PORT=5000 node server.js
- */
+ 
 
 "use strict";
 
@@ -31,37 +11,60 @@ const cors    = require("cors");
 const bcrypt  = require("bcryptjs");
 const jwt     = require("jsonwebtoken");
 const multer  = require("multer");
+const mongoose = require("mongoose");
 
-//   lowdb (v1 sync API — CommonJS compatible)  
-const low    = require("lowdb");
-const FileSync = require("lowdb/adapters/FileSync");
-
-//   Config  
+//  Config 
 const PORT        = process.env.PORT || 3000;
-const JWT_SECRET  = process.env.JWT_SECRET || "fcfmt_cs_portal_secret_2025_change_me";
+const JWT_SECRET  = process.env.JWT_SECRET || "fcfmt_cs_portal_secret_2025";
+const MONGO_URI   = process.env.MONGO_URI;
 const UPLOADS_DIR = path.join(__dirname, "uploads");
-const DB_DIR      = path.join(__dirname, "data");
 
-// Ensure directories exist
-[UPLOADS_DIR, DB_DIR].forEach(dir => {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-});
+// Ensure uploads directory exists
+if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
-//   Database  
-const db = low(new FileSync(path.join(DB_DIR, "db.json")));
+//  MongoDB Schemas 
 
-db.defaults({
-  users: [],
-  resources: {
-    materials: [],
-    questions: [],
-    tutorials: [],
-  },
-  saved: [],          // { userId, resourceId, category }
-  nextId: { user: 1, resource: 1 },
-}).write();
+// User Schema
+const userSchema = new mongoose.Schema({
+  firstName:    { type: String, required: true },
+  lastName:     { type: String, default: '' },
+  name:         { type: String },
+  email:        { type: String, required: true, unique: true, lowercase: true },
+  matricNumber: { type: String, required: true, unique: true },
+  department:   { type: String, required: true },
+  level:        { type: String, required: true },
+  session:      { type: String, default: "" },
+  dob:          { type: String, default: "" },
+  gender:       { type: String, default: "" },
+  phone:        { type: String, default: "" },
+  address:      { type: String, default: "" },
+  password:     { type: String, required: true },
+  isAdmin:      { type: Boolean, default: false },
+}, { timestamps: true });
 
-//   Multer (file uploads)  
+// Resource Schema
+const resourceSchema = new mongoose.Schema({
+  title:      { type: String, required: true },
+  course:     { type: String, required: true },
+  category:   { type: String, required: true, enum: ["materials", "questions", "tutorials"] },
+  type:       { type: String, required: true },
+  desc:       { type: String, required: true },
+  file:       { type: String, default: null },
+  uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+}, { timestamps: true });
+
+// Saved Schema
+const savedSchema = new mongoose.Schema({
+  userId:     { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+  resourceId: { type: mongoose.Schema.Types.ObjectId, ref: "Resource", required: true },
+  category:   { type: String, required: true },
+}, { timestamps: true });
+
+const User     = mongoose.model("User",     userSchema);
+const Resource = mongoose.model("Resource", resourceSchema);
+const Saved    = mongoose.model("Saved",    savedSchema);
+
+//   Multer  
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
   filename:    (_req, file, cb) => {
@@ -73,88 +76,52 @@ const storage = multer.diskStorage({
 const fileFilter = (_req, file, cb) => {
   const allowed = [".pdf", ".doc", ".docx", ".htm", ".html"];
   const ext = path.extname(file.originalname).toLowerCase();
-  if (allowed.includes(ext)) {
-    cb(null, true);
-  } else {
-    cb(new Error("Only PDF, DOC, DOCX, HTM, HTML files are allowed."), false);
-  }
+  allowed.includes(ext) ? cb(null, true) : cb(new Error("Only PDF, DOC, DOCX, HTM, HTML files are allowed."), false);
 };
 
-const upload = multer({
-  storage,
-  fileFilter,
-  limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB
-});
+const upload = multer({ storage, fileFilter, limits: { fileSize: 50 * 1024 * 1024 } });
 
 //   App  
 const app = express();
 
-app.use(cors({
-  origin: "*",          // tighten in production
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-}));
-
+app.use(cors({ origin: "*", methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], allowedHeaders: ["Content-Type", "Authorization"] }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Serve uploaded files publicly
 app.use("/uploads", express.static(UPLOADS_DIR));
-
-// Serve the frontend files from parent directory (optional convenience)
 app.use(express.static(path.join(__dirname, "..")));
 
-// ── Helpers  
-function nextId(kind) {
-  const id = db.get(`nextId.${kind}`).value();
-  db.set(`nextId.${kind}`, id + 1).write();
-  return id;
-}
-
+//   Helpers  
 function signToken(payload) {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
 }
 
-//   Middleware: authenticate  
 function authenticate(req, res, next) {
   const auth = req.headers.authorization;
-  if (!auth || !auth.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "Missing or invalid token." });
-  }
-  const token = auth.slice(7);
+  if (!auth || !auth.startsWith("Bearer ")) return res.status(401).json({ error: "Missing or invalid token." });
   try {
-    req.user = jwt.verify(token, JWT_SECRET);
+    req.user = jwt.verify(auth.slice(7), JWT_SECRET);
     next();
   } catch {
     return res.status(401).json({ error: "Token expired or invalid." });
   }
 }
 
-//   Middleware: admin only  
 function adminOnly(req, res, next) {
-  if (!req.user?.isAdmin) {
-    return res.status(403).json({ error: "Admin access required." });
-  }
+  if (!req.user?.isAdmin) return res.status(403).json({ error: "Admin access required." });
   next();
 }
 
- //  AUTH ROUTES
- 
+
 
 // POST /api/auth/signup
 app.post("/api/auth/signup", async (req, res) => {
   try {
-    const {
-      firstName, lastName, dob, gender, phone, email,
-      address, matricNumber, department, level, session, password,
-    } = req.body;
+    const { firstName, lastName, dob, gender, phone, email, address, matricNumber, department, level, session, password } = req.body;
 
-    // Required fields
     if (!firstName || !lastName || !email || !matricNumber || !department || !level || !password) {
       return res.status(400).json({ error: "All required fields must be filled." });
     }
 
-    // Basic email format
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: "Invalid email address." });
     }
@@ -163,19 +130,15 @@ app.post("/api/auth/signup", async (req, res) => {
       return res.status(400).json({ error: "Password must be at least 6 characters." });
     }
 
-    // Check duplicates
-    const users = db.get("users");
-    if (users.find({ email }).value()) {
-      return res.status(409).json({ error: "An account with this email already exists." });
-    }
-    if (users.find({ matricNumber }).value()) {
-      return res.status(409).json({ error: "This matric number is already registered." });
-    }
+    const existingEmail  = await User.findOne({ email: email.toLowerCase().trim() });
+    if (existingEmail) return res.status(409).json({ error: "An account with this email already exists." });
+
+    const existingMatric = await User.findOne({ matricNumber: matricNumber.trim() });
+    if (existingMatric) return res.status(409).json({ error: "This matric number is already registered." });
 
     const hash = await bcrypt.hash(password, 12);
 
-    const newUser = {
-      id:           nextId("user"),
+    const newUser = await User.create({
       firstName,
       lastName,
       name:         `${firstName} ${lastName}`,
@@ -190,10 +153,7 @@ app.post("/api/auth/signup", async (req, res) => {
       address:      address || "",
       password:     hash,
       isAdmin:      false,
-      createdAt:    new Date().toISOString(),
-    };
-
-    users.push(newUser).write();
+    });
 
     return res.status(201).json({ message: "Account created successfully." });
   } catch (err) {
@@ -207,36 +167,26 @@ app.post("/api/auth/login", async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    if (!username || !password) {
-      return res.status(400).json({ error: "Username and password are required." });
-    }
+    if (!username || !password) return res.status(400).json({ error: "Username and password are required." });
 
-    // Find by email OR matric number
-    const user = db.get("users").find(u =>
-      u.email === username.toLowerCase().trim() ||
-      u.matricNumber === username.trim()
-    ).value();
+    const user = await User.findOne({
+      $or: [
+        { email: username.toLowerCase().trim() },
+        { matricNumber: username.trim() }
+      ]
+    });
 
-    if (!user) {
-      return res.status(401).json({ error: "Invalid credentials. Please try again." });
-    }
+    if (!user) return res.status(401).json({ error: "Invalid credentials. Please try again." });
 
     const match = await bcrypt.compare(password, user.password);
-    if (!match) {
-      return res.status(401).json({ error: "Invalid credentials. Please try again." });
-    }
+    if (!match) return res.status(401).json({ error: "Invalid credentials. Please try again." });
 
-    const token = signToken({
-      id:      user.id,
-      name:    user.name,
-      email:   user.email,
-      isAdmin: user.isAdmin,
-    });
+    const token = signToken({ id: user._id, name: user.name, email: user.email, isAdmin: user.isAdmin });
 
     return res.json({
       token,
       user: {
-        id:           user.id,
+        id:           user._id,
         name:         user.name,
         firstName:    user.firstName,
         lastName:     user.lastName,
@@ -253,51 +203,43 @@ app.post("/api/auth/login", async (req, res) => {
   }
 });
 
-//   STUDENT ROUTES  (authenticated)
 
-// GET /api/resources?q=search_term
-app.get("/api/resources", authenticate, (req, res) => {
+//  STUDENT ROUTES
+ 
+// GET /api/resources?q=search
+app.get("/api/resources", authenticate, async (req, res) => {
   try {
-    const q = (req.query.q || "").toLowerCase().trim();
-    const raw = db.get("resources").value();
+    const q = (req.query.q || "").trim();
 
-    if (!q) {
-      return res.json(raw);
-    }
+    const filter = q ? {
+      $or: [
+        { title:  { $regex: q, $options: "i" } },
+        { course: { $regex: q, $options: "i" } },
+        { type:   { $regex: q, $options: "i" } },
+        { desc:   { $regex: q, $options: "i" } },
+      ]
+    } : {};
 
-    // Search across all categories
-    const filter = items =>
-      items.filter(item =>
-        (item.title  || "").toLowerCase().includes(q) ||
-        (item.course || "").toLowerCase().includes(q) ||
-        (item.type   || "").toLowerCase().includes(q) ||
-        (item.desc   || "").toLowerCase().includes(q)
-      );
+    const [materials, questions, tutorials] = await Promise.all([
+      Resource.find({ ...filter, category: "materials"  }).sort({ createdAt: -1 }),
+      Resource.find({ ...filter, category: "questions"  }).sort({ createdAt: -1 }),
+      Resource.find({ ...filter, category: "tutorials"  }).sort({ createdAt: -1 }),
+    ]);
 
-    return res.json({
-      materials: filter(raw.materials),
-      questions: filter(raw.questions),
-      tutorials: filter(raw.tutorials),
-    });
+    return res.json({ materials, questions, tutorials });
   } catch (err) {
     console.error("Resources error:", err);
     return res.status(500).json({ error: "Could not load resources." });
   }
 });
 
-// GET /api/saved  — return this user's saved resources
-app.get("/api/saved", authenticate, (req, res) => {
+// GET /api/saved
+app.get("/api/saved", authenticate, async (req, res) => {
   try {
-    const userId = req.user.id;
-    const savedRows = db.get("saved").filter({ userId }).value();
-    const resources = db.get("resources").value();
-
-    const items = savedRows.map(row => {
-      const list = resources[row.category] || [];
-      const item = list.find(r => r.id === row.resourceId);
-      return item ? { ...item, category: row.category } : null;
-    }).filter(Boolean);
-
+    const savedRows = await Saved.find({ userId: req.user.id }).populate("resourceId");
+    const items = savedRows
+      .filter(row => row.resourceId)
+      .map(row => ({ ...row.resourceId.toObject(), category: row.category }));
     return res.json(items);
   } catch (err) {
     console.error("Saved fetch error:", err);
@@ -305,30 +247,22 @@ app.get("/api/saved", authenticate, (req, res) => {
   }
 });
 
-// POST /api/saved/toggle  — save or unsave a resource
-app.post("/api/saved/toggle", authenticate, (req, res) => {
+// POST /api/saved/toggle
+app.post("/api/saved/toggle", authenticate, async (req, res) => {
   try {
-    const userId = req.user.id;
     const { resourceId, category } = req.body;
-
-    if (!resourceId || !category) {
-      return res.status(400).json({ error: "resourceId and category are required." });
-    }
+    if (!resourceId || !category) return res.status(400).json({ error: "resourceId and category are required." });
 
     const validCategories = ["materials", "questions", "tutorials"];
-    if (!validCategories.includes(category)) {
-      return res.status(400).json({ error: "Invalid category." });
-    }
+    if (!validCategories.includes(category)) return res.status(400).json({ error: "Invalid category." });
 
-    const existing = db.get("saved").find({ userId, resourceId, category }).value();
+    const existing = await Saved.findOne({ userId: req.user.id, resourceId, category });
 
     if (existing) {
-      // Remove (unsave)
-      db.get("saved").remove({ userId, resourceId, category }).write();
+      await Saved.deleteOne({ _id: existing._id });
       return res.json({ saved: false });
     } else {
-      // Add (save)
-      db.get("saved").push({ userId, resourceId, category, savedAt: new Date().toISOString() }).write();
+      await Saved.create({ userId: req.user.id, resourceId, category });
       return res.json({ saved: true });
     }
   } catch (err) {
@@ -338,89 +272,71 @@ app.post("/api/saved/toggle", authenticate, (req, res) => {
 });
 
 
-//  ADMIN ROUTES  (authenticated + isAdmin)
- 
-app.get("/api/admin/resources", authenticate, adminOnly, (req, res) => {
+//  ADMIN ROUTES
+
+
+// GET /api/admin/resources
+app.get("/api/admin/resources", authenticate, adminOnly, async (req, res) => {
   try {
-    return res.json(db.get("resources").value());
+    const [materials, questions, tutorials] = await Promise.all([
+      Resource.find({ category: "materials" }).sort({ createdAt: -1 }),
+      Resource.find({ category: "questions" }).sort({ createdAt: -1 }),
+      Resource.find({ category: "tutorials" }).sort({ createdAt: -1 }),
+    ]);
+    return res.json({ materials, questions, tutorials });
   } catch (err) {
     return res.status(500).json({ error: "Could not load resources." });
   }
 });
 
-// POST /api/admin/resources  — upload a new resource
-app.post(
-  "/api/admin/resources",
-  authenticate,
-  adminOnly,
-  upload.single("file"),
-  (req, res) => {
-    try {
-      const { title, course, category, type, desc } = req.body;
-
-      if (!title || !course || !category || !type || !desc) {
-        return res.status(400).json({ error: "All required fields must be filled." });
-      }
-
-      const validCategories = ["materials", "questions", "tutorials"];
-      if (!validCategories.includes(category)) {
-        return res.status(400).json({ error: "Invalid category." });
-      }
-
-      const fileUrl = req.file
-        ? `/uploads/${req.file.filename}`
-        : null;
-
-      const resource = {
-        id:         nextId("resource"),
-        title:      title.trim(),
-        course:     course.trim().toUpperCase(),
-        type:       type.trim(),
-        desc:       desc.trim(),
-        file:       fileUrl,
-        uploadedBy: req.user.id,
-        createdAt:  new Date().toISOString(),
-      };
-
-      db.get(`resources.${category}`).push(resource).write();
-
-      return res.status(201).json({ message: "Resource uploaded successfully.", resource });
-    } catch (err) {
-      console.error("Upload error:", err);
-      return res.status(500).json({ error: "Upload failed. Please try again." });
-    }
-  }
-);
-
-// DELETE /api/admin/resources/:category/:id
-app.delete("/api/admin/resources/:category/:id", authenticate, adminOnly, (req, res) => {
+// POST /api/admin/resources
+app.post("/api/admin/resources", authenticate, adminOnly, upload.single("file"), async (req, res) => {
   try {
-    const { category, id } = req.params;
-    const resourceId = parseInt(id, 10);
+    const { title, course, category, type, desc } = req.body;
+
+    if (!title || !course || !category || !type || !desc) {
+      return res.status(400).json({ error: "All required fields must be filled." });
+    }
 
     const validCategories = ["materials", "questions", "tutorials"];
-    if (!validCategories.includes(category)) {
-      return res.status(400).json({ error: "Invalid category." });
-    }
+    if (!validCategories.includes(category)) return res.status(400).json({ error: "Invalid category." });
 
-    const resource = db.get(`resources.${category}`).find({ id: resourceId }).value();
-    if (!resource) {
-      return res.status(404).json({ error: "Resource not found." });
-    }
+    const resource = await Resource.create({
+      title:      title.trim(),
+      course:     course.trim().toUpperCase(),
+      category,
+      type:       type.trim(),
+      desc:       desc.trim(),
+      file:       req.file ? `/uploads/${req.file.filename}` : null,
+      uploadedBy: req.user.id,
+    });
 
-    // Delete the physical file if it exists
+    return res.status(201).json({ message: "Resource uploaded successfully.", resource });
+  } catch (err) {
+    console.error("Upload error:", err);
+    return res.status(500).json({ error: "Upload failed. Please try again." });
+  }
+});
+
+// DELETE /api/admin/resources/:category/:id
+app.delete("/api/admin/resources/:category/:id", authenticate, adminOnly, async (req, res) => {
+  try {
+    const { category, id } = req.params;
+
+    const validCategories = ["materials", "questions", "tutorials"];
+    if (!validCategories.includes(category)) return res.status(400).json({ error: "Invalid category." });
+
+    const resource = await Resource.findById(id);
+    if (!resource) return res.status(404).json({ error: "Resource not found." });
+
+    // Delete physical file if exists
     if (resource.file) {
       const filePath = path.join(__dirname, resource.file);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
+      if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
     }
 
-    // Remove from db
-    db.get(`resources.${category}`).remove({ id: resourceId }).write();
-
-    // Remove from all saved lists
-    db.get("saved").remove({ resourceId, category }).write();
+    await Resource.deleteOne({ _id: id });
+    await Saved.deleteMany({ resourceId: id });
 
     return res.json({ message: "Resource deleted successfully." });
   } catch (err) {
@@ -429,7 +345,7 @@ app.delete("/api/admin/resources/:category/:id", authenticate, adminOnly, (req, 
   }
 });
 
- 
+//   Seed Admin  
 async function seedAdmin() {
   if (process.env.CREATE_ADMIN !== "1") return;
 
@@ -437,10 +353,10 @@ async function seedAdmin() {
   const password = process.env.ADMIN_PASSWORD || "Admin@1234";
   const name     = process.env.ADMIN_NAME     || "Administrator";
 
-  const existing = db.get("users").find({ email }).value();
+  const existing = await User.findOne({ email });
   if (existing) {
     if (!existing.isAdmin) {
-      db.get("users").find({ email }).assign({ isAdmin: true }).write();
+      await User.updateOne({ email }, { isAdmin: true });
       console.log(`✅ Existing user promoted to admin: ${email}`);
     } else {
       console.log(`ℹ️  Admin already exists: ${email}`);
@@ -449,48 +365,41 @@ async function seedAdmin() {
   }
 
   const hash = await bcrypt.hash(password, 12);
-  db.get("users").push({
-    id:           nextId("user"),
+  await User.create({
     firstName:    name,
-    lastName:     "",
+    lastName:     'Admin',
     name,
     email,
     matricNumber: "ADMIN-001",
     department:   "Administration",
     level:        "N/A",
-    session:      "",
     password:     hash,
     isAdmin:      true,
-    createdAt:    new Date().toISOString(),
-  }).write();
+  });
 
-  console.log(`✅ Admin user created — Email: ${email}  Password: ${password}`);
+  console.log(`✅ Admin created — Email: ${email}  Password: ${password}`);
 }
 
-//   404 fallback  
-app.use((_req, res) => {
-  res.status(404).json({ error: "Route not found." });
-});
+//   404 & Error Handler  
+app.use((_req, res) => res.status(404).json({ error: "Route not found." }));
 
-//   Global error handler  
 app.use((err, _req, res, _next) => {
-  if (err.code === "LIMIT_FILE_SIZE") {
-    return res.status(400).json({ error: "File too large. Maximum size is 50MB." });
-  }
+  if (err.code === "LIMIT_FILE_SIZE") return res.status(400).json({ error: "File too large. Max 50MB." });
   console.error("Unhandled error:", err);
   return res.status(500).json({ error: err.message || "Internal server error." });
 });
 
-//   Start  
-seedAdmin().then(() => {
-  app.listen(PORT, () => {
-    console.log(`\n🚀 FCFMT CS Portal API running on http://localhost:${PORT}`);
-    console.log(`   API base: http://localhost:${PORT}/api`);
-    console.log(`   Uploads:  http://localhost:${PORT}/uploads`);
-    console.log(`\n   To create an admin account, set in .env:`);
-    console.log(`     CREATE_ADMIN=1`);
-    console.log(`     ADMIN_EMAIL=admin@fcfmt.edu.ng`);
-    console.log(`     ADMIN_PASSWORD=YourPassword`);
-    console.log(`\n   Then restart the server once.\n`);
+//   Connect to MongoDB then Start  
+mongoose.connect(MONGO_URI)
+  .then(async () => {
+    console.log("✅ Connected to MongoDB Atlas");
+    await seedAdmin();
+    app.listen(PORT, () => {
+      console.log(`\n🚀 FCFMT CS Portal running on http://localhost:${PORT}`);
+      console.log(`   API: http://localhost:${PORT}/api\n`);
+    });
+  })
+  .catch(err => {
+    console.error("❌ MongoDB connection failed:", err.message);
+    process.exit(1);
   });
-});

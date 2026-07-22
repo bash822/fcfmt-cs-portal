@@ -1,8 +1,8 @@
-
-{
+ 
+ {
   "name": "fcfmt-cs-portal-backend",
   "version": "1.0.0",
-  "description": "Backend API for the FCFMT Computer Department Student Portal",
+  "description": "Backend API for the FCFMT CS Portal — MongoDB version",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -14,7 +14,7 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
-    "lowdb": "^1.0.0",
+    "mongoose": "^8.4.0",
     "multer": "^1.4.5-lts.1"
   },
   "devDependencies": {

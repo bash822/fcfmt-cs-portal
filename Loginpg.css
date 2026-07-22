@@ -51,7 +51,7 @@ body::before {
   /* background:
     radial-gradient(ellipse 900px 700px at 20% 50%, rgba(37,99,235,0.18) 0%, transparent 70%),
     radial-gradient(ellipse 500px 400px at 80% 20%, rgba(147,197,253,0.08) 0%, transparent 70%); */
-    background-image: url(image/back1.webp);
+    background-image: url(image/adminpic.jpg);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -67,7 +67,7 @@ body::after {
   /* background-image:
     linear-gradient(rgba(37,99,235,0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(37,99,235,0.05) 1px, transparent 1px); */
-    background-image: linear-gradient(rgba(0,0,0,0.5),url(image/back1.webp));
+    background-image: linear-gradient(rgba(0,0,0,0.5),url(image/adminpic.jpg));
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;

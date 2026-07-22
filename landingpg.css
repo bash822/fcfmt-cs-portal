@@ -92,7 +92,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image:linear-gradient(rgba(0,0,0,0.5)),url(image/back3.jpg);
+  background-image:linear-gradient(rgba(0,0,0,0.5)),url(image/adminpic.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
